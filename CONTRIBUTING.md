@@ -1,72 +1,59 @@
+# Contributing to TraceLens
 
-## We welcome contributions! Follow these guidelines:
+Contributions to TraceLens are welcome. Please review these guidelines before opening an issue or pull request.
 
-#### Before Starting
-1. Check existing [issues](https://github.com/Tanmay-Bhatnagar22/TraceLens/issues)
-2. Discuss major changes via new issue
-3. Fork the repository
+---
 
-#### Development Workflow
-1. Create a feature branch: `git checkout -b feature/my-feature`
-2. Make focused, atomic commits
-3. Add or update tests for your changes
-4. Run full test suite: `pytest tests/`
-5. Update README if needed
-6. Push to fork and submit pull request
+## Before Starting
 
-#### Code Style
-- Follow PEP 8 conventions
-- Use type hints (`dict[str, Any]`, etc.)
-- Write docstrings for all functions
-- Aim for >80% test coverage
-- Test both success and failure cases
+1. Check existing [GitHub Issues](https://github.com/Tanmay-Bhatnagar22/TraceLens/issues) and [Discussions](https://github.com/Tanmay-Bhatnagar22/TraceLens/discussions).
+2. Open an issue to discuss major architectural or feature changes before implementing them.
+3. For security vulnerabilities, follow [SECURITY.md](SECURITY.md) rather than opening a public issue.
 
-#### Commit Message Format
-```
-[TYPE] Brief description
+---
 
-Longer explanation if needed.
+## Development Workflow
 
-Fixes #issue_number (if applicable)
-```
+1. Fork the repository and create a feature branch:
+   ```bash
+   git checkout -b feature/my-feature
+   ```
+2. Set up a virtual environment and install dependencies (see [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)):
+   ```bash
+   pip install -e ".[dev,extras]"
+   ```
+3. Make focused, atomic commits using the project's conventional format:
+   ```text
+   <type>: <brief description>
 
-Types: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`
+   Longer explanation if needed. Fixes #issue_number
+   ```
+   Types: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`.
+4. Add or update unit/integration tests for both success and failure cases.
+5. Run the test suite:
+   ```bash
+   pytest -q
+   ```
+6. Update relevant documentation in `README.md` or `docs/` when behavior, CLI flags, or supported formats change.
+7. Push to your fork and open a Pull Request.
 
-#### Example Contribution
-```python
-# New feature with tests
-def extract_custom_format(file_path: str) -> dict[str, Any]:
-    """Extract metadata from custom format.
-    
-    Args:
-        file_path: Path to file to extract
-        
-    Returns:
-        Dictionary of extracted metadata
-        
-    Raises:
-        ValueError: If file format is invalid
-    """
-    # Implementation...
-    pass
-```
+---
 
-### Reporting Issues
+## Code & Security Standards
 
-**Include**:
-- OS and Python version
-- Steps to reproduce
-- Expected vs. actual behavior
-- Error messages/stack traces
-- Screenshot of GUI (if applicable)
+- **Python:** Target Python 3.10+ (`from __future__ import annotations`, PEP 8).
+- **Typing & Docs:** Add type hints (`dict[str, Any]`, `X | Y`) and docstrings for public classes and functions.
+- **Layering:** Keep UI logic in `src/gui/` or `src/cli/`, orchestration in `src/core/services/`, and domain logic in `src/core/`.
+- **Safety:**
+  - Never commit credentials, API keys, local `.db` files, or sensitive personal test fixtures.
+  - Use parameterized SQLite queries and `yaml.safe_load`.
+  - Clearly document write-back or sanitization limitations in [docs/SUPPORTED_FORMATS.md](docs/SUPPORTED_FORMATS.md).
 
-**Format**:
-```markdown
-**Environment**: Windows 10, Python 3.10.5
-**Description**: Brief issue description
-**Steps**: 
-1. ...
-2. ...
-**Expected**: ...
-**Actual**: ...
-```
+---
+
+## Reporting Bugs
+
+Include:
+- OS, installation method (source vs. Windows installer), and Python version.
+- Steps to reproduce, expected vs. actual behavior, and full error messages/stack traces.
+- Screenshots if the issue affects the GUI.
