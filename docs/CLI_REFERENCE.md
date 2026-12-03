@@ -17,6 +17,8 @@ python src/cli/cli.py [GLOBAL_OPTIONS] COMMAND [ARGS]...
 tracelens
 ```
 
+![CLI Quick Start](../Screenshots/cli_quick_start.png)
+
 ---
 
 ## Global Options
@@ -55,6 +57,8 @@ tracelens extract FILE [FILE ...] [--no-save] [--details | --full] [--recursive 
 - `--details`, `--full`: Display the full key-value metadata table.
 - `--recursive` / `--flat`: Toggle recursive directory scanning.
 
+![CLI Extract Output](../Screenshots/cli_extract.png)
+
 ### `batch`
 Process all files in a directory with per-file progress and risk aggregation.
 ```text
@@ -63,6 +67,8 @@ tracelens batch DIRECTORY [--recursive | --flat] [--no-save]
 - `--recursive` (default) / `--flat`: Scan subdirectories or top-level only.
 - `--no-save`: Do not persist extracted records to SQLite.
 
+![CLI Batch Processing Output](../Screenshots/cli_batch.png)
+
 ### `analyze`
 Run YAML-based privacy risk assessment, anomaly detection, and timeline analysis.
 ```text
@@ -70,6 +76,11 @@ tracelens analyze FILE [FILE ...] [--recursive | --flat] [--threshold SCORE] [--
 ```
 - `--threshold SCORE`: Minimum risk score (`0–100`) to include in results.
 - `--no-save`: Do not persist extracted metadata during analysis.
+
+> [!NOTE]
+> Risk scores and anomaly warnings are heuristic privacy exposure indicators, not definitive proof of tampering. See [RISK_SCORING.md](RISK_SCORING.md).
+
+![CLI Risk Analysis Output](../Screenshots/cli_analyze.png)
 
 ### `sanitize`
 Strip identifying metadata tags from target files or folders.
@@ -80,7 +91,9 @@ tracelens sanitize TARGET [TARGET ...] [--backup | --no-backup] [--recursive | -
 - `--dry-run`: Preview sanitization targets without modifying files.
 
 > [!NOTE]
-> Review [SUPPORTED_FORMATS.md](SUPPORTED_FORMATS.md) for format-specific sanitization behavior (especially JPEG/TIFF and sidecar fallbacks).
+> Sanitization behavior varies by format (e.g., PNG `tEXt` chunks are cleared, whereas JPEG/TIFF currently updates `ExifIFD.UserComment` without stripping existing EXIF IFDs, and unsupported binaries write a `.meta.json` sidecar). Review [SUPPORTED_FORMATS.md](SUPPORTED_FORMATS.md) and [FORENSIC_LIMITATIONS.md](FORENSIC_LIMITATIONS.md) before modifying sensitive files.
+
+![CLI Sanitize Output](../Screenshots/cli_sanitize.png)
 
 ### `edit`
 Update, replace, or insert specific metadata keys in a file and/or SQLite record.
@@ -92,6 +105,8 @@ tracelens edit FILE [-s KEY=VALUE ...] [--metadata-file JSON_FILE] [--write-file
 - `--write-file` (default) / `--no-write-file`: Control physical file write-back.
 - `--save-db` (default) / `--no-save-db` (`--no-db`): Control SQLite persistence.
 
+![CLI Edit Output](../Screenshots/cli_edit.png)
+
 ### `report`
 Generate `.txt` and/or `.pdf` audit reports from a database record ID or file path.
 ```text
@@ -100,6 +115,8 @@ tracelens report ID [-f {txt,pdf,both}] [--output-dir DIR]
 - `ID`: Integer SQLite record ID or target file path.
 - `-f`, `--format`: `txt`, `pdf`, or `both` (default: `both`).
 - `--output-dir DIR`: Destination directory (defaults to current working directory when frozen, or project root from source).
+
+![CLI Report Generation Output](../Screenshots/cli_report.png)
 
 ### `export`
 Export filtered database history records.
@@ -128,17 +145,23 @@ tracelens history [SUBCOMMAND] [ID] [--limit N] [--query QUERY] [--file-type TYP
 - `--limit N`: Default `10`.
 - `--yes`, `-y`: Skip confirmation prompt for `delete` or `clear`.
 
+![CLI History and Search Output](../Screenshots/cli_search_history.png)
+
 ### `analytics`
 Compute and display aggregate metadata analytics and risk distributions.
 ```text
 tracelens analytics [--query QUERY] [--file-type TYPE] [--date-range {all,today,week,month,year}]
 ```
 
+![CLI Analytics Output](../Screenshots/cli_analytics.png)
+
 ### `config`
 Inspect active runtime paths (database, logs) or optimize the SQLite database.
 ```text
 tracelens config [optimize]
 ```
+
+![CLI Config and Logs Output](../Screenshots/cli_config_logs.png)
 
 ### `logs`
 Inspect recent log lines, print the active log file path, or clear logs.
@@ -152,3 +175,5 @@ Display the canonical workflow pipeline or topic-specific help.
 ```text
 tracelens help [COMMAND]
 ```
+
+![CLI Help Overview](../Screenshots/cli_help_overview.png)

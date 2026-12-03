@@ -4,6 +4,14 @@ TraceLens provides a tabbed Tkinter desktop application launched via `python src
 
 ---
 
+## Application Overview
+
+The main window organizes extraction, editing, history search, risk analysis, and report preview into five dedicated tabs with a unified menu bar and status bar.
+
+![Main Application Window](../Screenshots/image.png)
+
+---
+
 ## Application Tabs
 
 ### 1. Extractor Tab
@@ -48,6 +56,8 @@ Recursively or non-recursively scans directories in a background worker thread w
 Interactive Matplotlib dashboard displaying summary KPIs, risk distribution charts, file format breakdowns, file size histograms, and extraction timelines.
 
 ![Statistics Dashboard KPIs](../Screenshots/gui_analytics_dashboard_kpi.png)
+
+![Statistics Dashboard Visual Charts](../Screenshots/gui_analytics_dashboard_chart.png)
 
 ---
 

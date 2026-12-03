@@ -34,28 +34,135 @@ Digital files routinely embed hidden metadata—such as GPS coordinates, device 
 
 ## Application Preview
 
+### Featured GUI Preview
+
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="Screenshots/gui_risk_analyzer_tab.png" alt="TraceLens GUI Risk Analyzer Tab showing privacy score, triggered rules, and timeline" />
-      <br /><sub><b>GUI — Risk Analyzer Tab</b> (score, triggered rules, timeline)</sub>
+      <img src="Screenshots/gui_extractor_tab.png" alt="TraceLens GUI Extractor Tab displaying parsed PDF metadata fields" width="100%" />
+      <br /><sub><b>Metadata Extraction</b> — Parsed properties in the Extractor Tab</sub>
     </td>
     <td align="center" width="50%">
-      <img src="Screenshots/gui_analytics_dashboard_chart.png" alt="TraceLens GUI Analytics Dashboard showing Matplotlib risk and format charts" />
-      <br /><sub><b>GUI — Analytics Dashboard</b> (risk &amp; format distributions)</sub>
+      <img src="Screenshots/gui_risk_analyzer_tab.png" alt="TraceLens GUI Risk Analyzer Tab showing heuristic privacy risk gauge, triggered rules, and timeline" width="100%" />
+      <br /><sub><b>Privacy Risk Assessment</b> — Heuristic risk score, rules, and timeline</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
-      <img src="Screenshots/cli_help_overview.png" alt="TraceLens CLI Help Overview showing workflow pipeline and command reference" />
-      <br /><sub><b>CLI — Workflow &amp; Command Reference</b> (<code>tracelens --help</code>)</sub>
+      <img src="Screenshots/gui_editor_tab.png" alt="TraceLens GUI Editor Tab showing editable metadata fields and save controls" width="100%" />
+      <br /><sub><b>Metadata Editing</b> — Field-level editing and write-back controls</sub>
     </td>
     <td align="center" width="50%">
-      <img src="Screenshots/cli_analyze.png" alt="TraceLens CLI Risk Analysis output with Rich formatting" />
-      <br /><sub><b>CLI — Privacy Risk Analysis</b> (<code>tracelens analyze</code>)</sub>
+      <img src="Screenshots/gui_analytics_dashboard_chart.png" alt="TraceLens GUI Statistical Analyzer displaying Matplotlib format, volume, trend, and risk charts" width="100%" />
+      <br /><sub><b>Visual Analytics Dashboard</b> — Format, volume, trend, and risk charts</sub>
     </td>
   </tr>
 </table>
+
+### Featured CLI Preview
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="Screenshots/cli_help_overview.png" alt="TraceLens CLI Help Overview showing command reference table and operational workflows" width="100%" />
+      <br /><sub><b>CLI Workflow and Command Overview</b> — <code>tracelens help</code></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="Screenshots/cli_analyze.png" alt="TraceLens CLI Risk Analysis output showing Rich risk score, reasons, and remediation panel" width="100%" />
+      <br /><sub><b>CLI Risk Assessment</b> — <code>tracelens analyze</code></sub>
+    </td>
+  </tr>
+</table>
+
+<details>
+<summary><b>Explore more GUI features (5 screenshots)</b></summary>
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="Screenshots/image.png" alt="TraceLens Main Application Window showing tabbed interface and getting started guide" width="100%" />
+      <br /><sub><b>Main Application Window</b> — Tabbed desktop workspace and quick start</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="Screenshots/gui_preview_reports_tab.png" alt="TraceLens GUI Preview Tab showing rendered PDF report and zoom controls" width="100%" />
+      <br /><sub><b>Report Preview and Export</b> — Live PDF rendering and export actions</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="Screenshots/gui_history_tab.png" alt="TraceLens GUI History Tab showing searchable SQLite records and export buttons" width="100%" />
+      <br /><sub><b>History Management</b> — Search, filter, and export SQLite records</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="Screenshots/gui_batch_processing.png" alt="TraceLens GUI Batch Processing Dialog showing recursive folder scan progress and risk breakdown" width="100%" />
+      <br /><sub><b>Batch Processing</b> — Multi-file folder scan and risk summary</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="Screenshots/gui_analytics_dashboard_kpi.png" alt="TraceLens GUI Analytics KPI Dashboard showing total files, volume, formats, and risk cards" width="100%" />
+      <br /><sub><b>Analytics KPI Dashboard</b> — Aggregate file, volume, and risk metrics</sub>
+    </td>
+    <td width="50%"></td>
+  </tr>
+</table>
+
+</details>
+
+<details>
+<summary><b>Explore more CLI features (9 screenshots)</b></summary>
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="Screenshots/cli_quick_start.png" alt="TraceLens CLI Quick Start panel showing common commands" width="100%" />
+      <br /><sub><b>CLI Quick Start</b> — Startup command summary</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="Screenshots/cli_extract.png" alt="TraceLens CLI extract command output with Rich metadata table" width="100%" />
+      <br /><sub><b>Metadata Extraction</b> — <code>tracelens extract</code></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="Screenshots/cli_batch.png" alt="TraceLens CLI batch command output showing per-file progress and risk breakdown" width="100%" />
+      <br /><sub><b>Batch Directory Scan</b> — <code>tracelens batch</code></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="Screenshots/cli_sanitize.png" alt="TraceLens CLI sanitize command output on a PNG file with backup enabled" width="100%" />
+      <br /><sub><b>Metadata Sanitization</b> — <code>tracelens sanitize</code> (format-dependent; see <a href="docs/SUPPORTED_FORMATS.md">Supported Formats</a> &amp; <a href="docs/FORENSIC_LIMITATIONS.md">Forensic Limitations</a>)</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="Screenshots/cli_edit.png" alt="TraceLens CLI edit command output updating metadata in database and file" width="100%" />
+      <br /><sub><b>Field-Level Editing</b> — <code>tracelens edit</code></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="Screenshots/cli_report.png" alt="TraceLens CLI report command output previewing TXT and PDF report generation" width="100%" />
+      <br /><sub><b>Audit Report Generation</b> — <code>tracelens report</code></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="Screenshots/cli_search_history.png" alt="TraceLens CLI history command output listing recent SQLite extraction records" width="100%" />
+      <br /><sub><b>History &amp; Search</b> — <code>tracelens history</code> / <code>search</code></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="Screenshots/cli_analytics.png" alt="TraceLens CLI analytics command output showing risk breakdown and top threats" width="100%" />
+      <br /><sub><b>CLI Analytics Summary</b> — <code>tracelens analytics</code></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="Screenshots/cli_config_logs.png" alt="TraceLens CLI config command output showing version, database path, and log path" width="100%" />
+      <br /><sub><b>Configuration &amp; Diagnostics</b> — <code>tracelens config</code> / <code>logs</code></sub>
+    </td>
+    <td width="50%"></td>
+  </tr>
+</table>
+
+</details>
 
 ---
 
